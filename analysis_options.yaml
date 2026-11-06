@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - praktikum_papb-master/**
+    - build/**
+    - android/**
+
+linter:
+  rules:
