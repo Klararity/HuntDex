@@ -234,6 +234,7 @@ class _WishlistPageState extends State<WishlistPage> {
       ),
 
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_wishlist',
         backgroundColor: Colors.orange,
         onPressed: _showAddMaterialDialog,
         child: const Icon(Icons.add),

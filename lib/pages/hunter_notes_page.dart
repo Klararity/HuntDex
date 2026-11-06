@@ -223,6 +223,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
       ),
 
       floatingActionButton: FloatingActionButton(
+        heroTag: 'fab_hunter_notes',
         backgroundColor: Colors.orange,
         onPressed: _showAddNoteDialog,
         child: const Icon(Icons.add),

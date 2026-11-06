@@ -153,7 +153,6 @@ class _MonsterListPageState extends State<MonsterListPage> {
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 14),
-        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: const Color(0xFF141414),
           borderRadius: BorderRadius.circular(4),
@@ -162,71 +161,80 @@ class _MonsterListPageState extends State<MonsterListPage> {
         child: Row(
           children: [
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    monster.species,
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.5,
-                      color: Colors.white54,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    monster.name,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      const Text(
-                        'Element: ',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white54,
-                        ),
+              child: Padding(padding: EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      monster.species,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                        color: Colors.white54,
                       ),
-                      ...monster.elementsIcon.map(
-                        (elementAsset) => Padding(
-                          padding: const EdgeInsets.only(right: 4),
-                          child: Image.asset(
-                            elementAsset,
-                            width: 16,
-                            height: 16,
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) =>
-                                const SizedBox(),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      monster.name,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Text(
+                          'Element: ',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.white54,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 10),
-
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: Image.asset(
-                monster.imagePathIcon,
-                width: 150,
-                height: 150,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: 150,
-                  height: 150,
-                  color: Colors.white10,
-                  child: const Icon(Icons.broken_image, color: Colors.white24),
+                        ...monster.elementsIcon.map(
+                          (elementAsset) => Padding(
+                            padding: const EdgeInsets.only(right: 4),
+                            child: Image.asset(
+                              elementAsset,
+                              width: 16,
+                              height: 16,
+                              fit: BoxFit.contain,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  const SizedBox(),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
+            ),
+            const SizedBox(width: 12),
+
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  child: Container(
+                    width: 100,
+                    height: 100,
+                    color: Colors.transparent,
+                    child: Image.asset(
+                      monster.imagePathIcon,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => const Icon(
+                        Icons.broken_image,
+                        color: Colors.white24,
+                        size: 32,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
