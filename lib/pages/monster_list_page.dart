@@ -24,11 +24,14 @@ class _MonsterListPageState extends State<MonsterListPage> {
   void fetchDataMonster() async {
     try {
       final dataAPI = await apiService.getMonsters();
+      if (!mounted) return;
       setState(() {
         monsters = dataAPI;
         isLoading = false;
       });
     } catch (e) {
+      debugPrint('Error fetch monster: $e');
+      if (!mounted) return;
       setState(() {
         monsters = dummyMonsters;
         isLoading = false;
