@@ -200,14 +200,25 @@ class _MonsterListPageState extends State<MonsterListPage> {
                         ...monster.elementsIcon.map(
                           (elementAsset) => Padding(
                             padding: const EdgeInsets.only(right: 4),
-                            child: Image.asset(
-                              elementAsset,
-                              width: 16,
-                              height: 16,
-                              fit: BoxFit.contain,
-                              errorBuilder: (context, error, stackTrace) =>
-                                  const SizedBox(),
-                            ),
+                            child: elementAsset.startsWith('http')
+                                ? Image.network(
+                                    elementAsset,
+                                    width: 16,
+                                    height: 16,
+                                    fit: BoxFit.contain,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            const SizedBox(),
+                                  )
+                                : Image.asset(
+                                    elementAsset,
+                                    width: 16,
+                                    height: 16,
+                                    fit: BoxFit.contain,
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            const SizedBox(),
+                                  ),
                           ),
                         ),
                       ],
@@ -226,15 +237,27 @@ class _MonsterListPageState extends State<MonsterListPage> {
                     width: 100,
                     height: 100,
                     color: Colors.transparent,
-                    child: Image.asset(
-                      monster.imagePathIcon,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) => const Icon(
-                        Icons.broken_image,
-                        color: Colors.white24,
-                        size: 32,
-                      ),
-                    ),
+                    child: monster.imagePathIcon.startsWith('http')
+                        ? Image.network(
+                            monster.imagePathIcon,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(
+                              Icons.broken_image,
+                              color: Colors.white24,
+                              size: 32,
+                            ),
+                          )
+                        : Image.asset(
+                            monster.imagePathIcon,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) =>
+                                const Icon(
+                              Icons.broken_image,
+                              color: Colors.white24,
+                              size: 32,
+                            ),
+                          ),
                   ),
                 ),
               ],

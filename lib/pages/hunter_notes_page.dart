@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../model/note.dart';
 
 class HunterNotesPage extends StatefulWidget {
@@ -9,11 +11,56 @@ class HunterNotesPage extends StatefulWidget {
 }
 
 class _HunterNotesPageState extends State<HunterNotesPage> {
-  final List<Note> _notes = List.from(initialNotes);
+  List<Note> _notes = [];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadNotes();
+  }
+
+  Future<void> _loadNotes() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String? savedData = prefs.getString('saved_hunter_notes');
+    if (savedData != null && savedData.isNotEmpty) {
+      try {
+        final List<dynamic> decoded = jsonDecode(savedData);
+        if (mounted) {
+          setState(() {
+            _notes = decoded.map((item) => Note.fromJson(item)).toList();
+            _isLoading = false;
+          });
+        }
+        return;
+      } catch (e) {
+        debugPrint('Error decode notes: $e');
+      }
+    }
+
+    if (mounted) {
+      setState(() {
+        _notes = List.from(initialNotes);
+        _isLoading = false;
+      });
+      _saveNotes();
+    }
+  }
+
+  Future<void> _saveNotes() async {
+    final prefs = await SharedPreferences.getInstance();
+    final String encoded =
+        jsonEncode(_notes.map((item) => item.toJson()).toList());
+    await prefs.setString('saved_hunter_notes', encoded);
+  }
 
   String _getCurrentDate() {
     final now = DateTime.now();
-    return '${now.day} ${now.month} ${now.year}';
+    const months = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    ];
+    return '${months[now.month - 1]} ${now.day}, ${now.year}';
   }
 
   void _showAddNoteDialog() {
@@ -26,7 +73,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
         return AlertDialog(
           backgroundColor: const Color(0xFF1A1A1A),
           title: const Text(
-            'Tambah Catatan',
+            'Add Note',
             style: TextStyle(color: Colors.white, fontSize: 18),
           ),
           content: Column(
@@ -36,7 +83,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                 controller: titleController,
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
-                  labelText: 'Judul Catatan',
+                  labelText: 'Note Title',
                   labelStyle: TextStyle(color: Colors.grey),
                 ),
               ),
@@ -45,7 +92,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                 controller: contentController,
                 style: const TextStyle(color: Colors.white),
                 decoration: const InputDecoration(
-                  labelText: 'Isi Catatan',
+                  labelText: 'Note Content',
                   labelStyle: TextStyle(color: Colors.grey),
                 ),
               ),
@@ -54,7 +101,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Batal', style: TextStyle(color: Colors.grey)),
+              child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -72,10 +119,11 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                       ),
                     );
                   });
+                  _saveNotes();
                   Navigator.pop(context);
                 }
               },
-              child: const Text('Simpan'),
+              child: const Text('Save'),
             ),
           ],
         );
@@ -115,14 +163,12 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
           ],
         ),
       ),
-
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: [ 
+          children: [
             const SizedBox(height: 16),
-
             const Text(
               'Hunter Notes',
               style: TextStyle(
@@ -132,19 +178,23 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
               ),
             ),
             const SizedBox(height: 12),
-
             Container(
               height: 1,
               color: Colors.white60,
             ),
             const SizedBox(height: 16),
-
-            if (_notes.isEmpty)
+            if (_isLoading)
+              const Expanded(
+                child: Center(
+                  child: CircularProgressIndicator(color: Colors.orange),
+                ),
+              )
+            else if (_notes.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 40),
                 child: Center(
                   child: Text(
-                    'Belum ada catatan.',
+                    'No notes yet.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.grey),
                   ),
@@ -162,9 +212,9 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                        color: const Color(0xFF141414),
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: Colors.white12),
+                          color: const Color(0xFF141414),
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Colors.white12),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,6 +242,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                                     setState(() {
                                       _notes.remove(note);
                                     });
+                                    _saveNotes();
                                   },
                                 ),
                               ],
@@ -221,7 +272,6 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
           ],
         ),
       ),
-
       floatingActionButton: FloatingActionButton(
         heroTag: 'fab_hunter_notes',
         backgroundColor: Colors.orange,

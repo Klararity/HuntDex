@@ -11,13 +11,29 @@ class Note {
 
   String get content => noteContent;
   String get date => createdAt;
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'noteContent': noteContent,
+      'createdAt': createdAt,
+    };
+  }
+
+  factory Note.fromJson(Map<String, dynamic> json) {
+    return Note(
+      title: json['title'] ?? '',
+      noteContent: json['noteContent'] ?? '',
+      createdAt: json['createdAt'] ?? '',
+    );
+  }
 }
 
 final List<Note> initialNotes = [
   const Note(
-    title: 'Weakness Anjanath Bagi Bowgun (Pierce).',
+    title: 'Anjanath Weakness for Bowgun (Pierce)',
     noteContent:
-        'Serang Hindlegs dari depan atau belakang harusnya bisa memaksimalkan damage dari piercenya.',
-    createdAt: '20 Okt 2026',
+        'Attacking the hindlegs from the front or back should maximize pierce damage.',
+    createdAt: 'Oct 20, 2026',
   ),
 ];

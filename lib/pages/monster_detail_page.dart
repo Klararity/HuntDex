@@ -37,15 +37,27 @@ class MonsterDetailPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(color: Colors.white12),
               ),
-              child: Image.asset(
-                monster.imagePath,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) {
-                  return const Center(
-                    child: Icon(Icons.broken_image, color: Colors.white24, size: 40),
-                  );
-                },
-              ),
+              child: monster.imagePath.startsWith('http')
+                  ? Image.network(
+                      monster.imagePath,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Center(
+                          child: Icon(Icons.broken_image,
+                              color: Colors.white24, size: 40),
+                        );
+                      },
+                    )
+                  : Image.asset(
+                      monster.imagePath,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) {
+                        return const Center(
+                          child: Icon(Icons.broken_image,
+                              color: Colors.white24, size: 40),
+                        );
+                      },
+                    ),
             ),
 
             const SizedBox(height: 20),

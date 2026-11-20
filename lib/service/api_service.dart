@@ -22,7 +22,7 @@ class ApiService {
       List<dynamic> jsonList = jsonDecode(response.body);
       return jsonList.map((item) => Monster.fromJson(item)).toList();
     } else {
-      throw Exception('Gagal mengambil data.');
+      throw Exception('Failed to load data: ${response.statusCode}');
     }
   }
 }

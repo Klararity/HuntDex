@@ -56,6 +56,16 @@ class Monster {
       protection: json['protection'],
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Monster &&
+          runtimeType == other.runtimeType &&
+          idMonster == other.idMonster;
+
+  @override
+  int get hashCode => idMonster.hashCode;
 }
 
 final List<Monster> dummyMonsters = [
@@ -77,7 +87,7 @@ final List<Monster> dummyMonsters = [
     resistance: 'Fire',
     rewards: 'Anjanath Fang, Scale, Pelt (Carve / Break Head)',
     ailment: 'Fireblight',
-    recovery: 'Roll 3x atau gunakan Nulberry',
+    recovery: 'Roll 3x or use a Nulberry',
     protection: 'Fire Resistance Skill, Fireproof Mantle',
   ),
 ];
