@@ -30,23 +30,4 @@ class WishlistItem {
   }
 }
 
-final List<WishlistItem> initialWishlist = [
-  WishlistItem(
-    monsterName: 'Anjanath',
-    materialName: 'Anjanath Fang',
-    condition: 'Break Head / Carve',
-    isCompleted: false,
-  ),
-  WishlistItem(
-    monsterName: 'Vaal Hazak',
-    materialName: 'Vaal Hazak Membrane',
-    condition: 'Break Wings / Carve',
-    isCompleted: false,
-  ),
-  WishlistItem(
-    monsterName: "Xeno'jiiva",
-    materialName: "Xeno'jiiva Horn",
-    condition: 'Break Head (Twice)',
-    isCompleted: false,
-  ),
-];
+

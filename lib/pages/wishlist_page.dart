@@ -44,7 +44,7 @@ class _WishlistPageState extends State<WishlistPage> {
 
     if (mounted) {
       setState(() {
-        _wishlist = List.from(initialWishlist);
+        _wishlist = [];
         _isLoading = false;
       });
       _saveWishlist();

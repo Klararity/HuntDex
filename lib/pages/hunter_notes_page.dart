@@ -40,7 +40,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
 
     if (mounted) {
       setState(() {
-        _notes = List.from(initialNotes);
+        _notes = [];
         _isLoading = false;
       });
       _saveNotes();

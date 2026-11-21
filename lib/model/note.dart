@@ -29,11 +29,4 @@ class Note {
   }
 }
 
-final List<Note> initialNotes = [
-  const Note(
-    title: 'Anjanath Weakness for Bowgun (Pierce)',
-    noteContent:
-        'Attacking the hindlegs from the front or back should maximize pierce damage.',
-    createdAt: 'Oct 20, 2026',
-  ),
-];
+
