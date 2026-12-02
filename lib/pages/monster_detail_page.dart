@@ -31,7 +31,6 @@ class MonsterDetailPage extends StatelessWidget {
             Container(
               width: double.infinity,
               height: screenWidth * 0.5,
-              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: const Color(0xFF141414),
                 borderRadius: BorderRadius.circular(4),
@@ -40,7 +39,7 @@ class MonsterDetailPage extends StatelessWidget {
               child: monster.imagePath.startsWith('http')
                   ? Image.network(
                       monster.imagePath,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return const Center(
                           child: Icon(Icons.broken_image,
@@ -50,7 +49,7 @@ class MonsterDetailPage extends StatelessWidget {
                     )
                   : Image.asset(
                       monster.imagePath,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return const Center(
                           child: Icon(Icons.broken_image,
