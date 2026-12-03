@@ -131,6 +131,40 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
     );
   }
 
+void _showDeleteConfirm(Note note) {
+    showDialog(
+      context: context, 
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF1A1A1A),
+          title: const Text(
+            'Delete Note',
+            style: TextStyle(color: Colors.white)
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel',
+              style: TextStyle(color: Colors.white)),
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    _notes.remove(note);
+                  });
+                  _saveNotes();
+                  Navigator.pop(context);
+                },
+                child: const Text('Delete', 
+                style: TextStyle(color: Colors.white)
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -238,12 +272,7 @@ class _HunterNotesPageState extends State<HunterNotesPage> {
                                     color: Colors.grey,
                                     size: 20,
                                   ),
-                                  onPressed: () {
-                                    setState(() {
-                                      _notes.remove(note);
-                                    });
-                                    _saveNotes();
-                                  },
+                                  onPressed: () => _showDeleteConfirm(note)
                                 ),
                               ],
                             ),

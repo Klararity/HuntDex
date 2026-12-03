@@ -71,7 +71,6 @@ class _WishlistPageState extends State<WishlistPage> {
     }
   }
 
-  // Membaca nama material dan condition persis dari database
   Map<String, String> _getMaterialsMap(Monster monster) {
     Map<String, String> results = {};
     List<String> parts = monster.rewards.split(',');
@@ -87,7 +86,6 @@ class _WishlistPageState extends State<WishlistPage> {
       int openCount = '('.allMatches(current).length;
       int closeCount = ')'.allMatches(current).length;
 
-      // Jika tanda kurung seimbang, berarti 1 item selesai dibaca
       if (openCount == closeCount) {
         if (current.contains('(') && current.endsWith(')')) {
           int openIndex = current.indexOf('(');
@@ -258,6 +256,40 @@ class _WishlistPageState extends State<WishlistPage> {
     );
   }
 
+  void _showDeleteConfirm(WishlistItem item) {
+    showDialog(
+      context: context, 
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: const Color(0xFF1A1A1A),
+          title: const Text(
+            'Delete Material',
+            style: TextStyle(color: Colors.white)
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel',
+              style: TextStyle(color: Colors.white)),
+              ),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    _wishlist.remove(item);
+                  });
+                  _saveWishlist();
+                  Navigator.pop(context);
+                },
+                child: const Text('Delete', 
+                style: TextStyle(color: Colors.white)
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -393,12 +425,7 @@ class _WishlistPageState extends State<WishlistPage> {
                                 color: Colors.grey,
                                 size: 20,
                               ),
-                              onPressed: () {
-                                setState(() {
-                                  _wishlist.remove(item);
-                                });
-                                _saveWishlist();
-                              },
+                              onPressed: () => _showDeleteConfirm(item),
                             ),
                           ],
                         ),
