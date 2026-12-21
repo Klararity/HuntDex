@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — HuntDex</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f3f3;
+      --muted: #a3a3a3;
+      --accent: #ff9800;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      line-height: 1.7;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #d9d9d9;
+      margin-bottom: 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 12px 20px;
+      color: #d9d9d9;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">HuntDex Companion App</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Effective Date: December 21, 2026 &bull; App Package: <code>com.leumarie.huntdex</code>
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Introduction</h2>
+      <p>
+        This Privacy Policy explains how <strong>HuntDex</strong> ("the App", developed by Leumarie / Klararity)
+        handles information when you use our mobile application. HuntDex is a companion reference app for
+        <em>Monster Hunter: World</em> designed with privacy in mind.
+      </p>
+      <p>
+        We respect your privacy. HuntDex does <strong>not</strong> require user accounts or login, and we do
+        <strong>not</strong> collect, sell, rent, or share personal or sensitive user data.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Information We Collect</h2>
+      <p>
+        HuntDex does <strong>not</strong> collect any personally identifiable information (PII) or sensitive device
+        data. Specifically, the App does not collect or access:
+      </p>
+      <ul>
+        <li>Names, email addresses, phone numbers, or account credentials</li>
+        <li>Location data (GPS or approximate location)</li>
+        <li>Contacts, photos, media, camera, or microphone</li>
+        <li>Advertising IDs, behavioral tracking, or third-party analytics</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Local Data Storage on Your Device</h2>
+      <p>
+        To provide core features offline, HuntDex stores the following data strictly <strong>locally on your device</strong>
+        using standard local storage (<code>SharedPreferences</code>):
+      </p>
+      <ul>
+        <li><strong>Hunter Notes:</strong> Personal notes you create inside the App.</li>
+        <li><strong>Material Wishlist:</strong> Target monster materials and checklist status you save.</li>
+        <li><strong>Offline Monster Cache:</strong> Public monster encyclopedia data cached locally so you can browse without an active internet connection.</li>
+      </ul>
+      <p>
+        This locally stored data remains exclusively on your device and is never transmitted to our servers or any
+        third party. You can delete this data at any time by deleting entries within the App, clearing the App's
+        storage in your Android settings, or uninstalling the App.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Internet Access &amp; Third-Party Services</h2>
+      <p>
+        HuntDex requests the Android <code>INTERNET</code> permission solely to fetch read-only public monster
+        reference data and monster images from a backend API hosted on <strong>Supabase</strong>.
+      </p>
+      <p>
+        HuntDex does not send personal user data in these requests. As with any standard HTTPS connection, basic
+        network metadata (such as your IP address and request timestamp) may be temporarily processed by Supabase's
+        infrastructure to deliver the requested data. You can review Supabase's privacy practices at
+        <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">https://supabase.com/privacy</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Data Sharing &amp; Security</h2>
+      <p>
+        Because HuntDex does not collect personal user data, we do not share or transfer personal user data to third
+        parties. All network requests to retrieve monster encyclopedia data are encrypted in transit using HTTPS.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Children's Privacy</h2>
+      <p>
+        HuntDex does not knowingly collect any personal information from children under the age of 13 (or the
+        applicable minimum age in your jurisdiction). Because the App collects no personal data and requires no
+        account, it does not store or process personal information from any user.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in the App or legal requirements. Any
+        updates will be posted on this page with an updated effective date.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have any questions or concerns about this Privacy Policy or HuntDex, please contact the developer at:
+      </p>
+      <ul>
+        <li>Email: <a href="mailto:11231041@student.itk.ac.id">11231041@student.itk.ac.id</a></li>
+        <li>Repository: <a href="https://github.com/Klararity/HuntDex" target="_blank" rel="noopener noreferrer">https://github.com/Klararity/HuntDex</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>
+        &copy; 2026 HuntDex. Unofficial companion app for Monster Hunter: World. Not affiliated with or endorsed by Capcom Co., Ltd.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
